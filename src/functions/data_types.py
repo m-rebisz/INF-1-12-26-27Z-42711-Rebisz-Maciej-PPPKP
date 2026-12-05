@@ -1,208 +1,156 @@
-def get_type_name(value):
-    # Return the type name of value.
-    pass
+import math
 
+def get_type_name(value):
+    return type(value)
 
 def to_int(value):
-    # Convert value to an integer.
-    pass
-
+    return int(value)
 
 def to_float(value):
-    # Convert value to a float.
-    pass
-
+    return float(value)
 
 def to_str(value):
-    # Convert value to a string.
-    pass
-
+    return str(value)
 
 def to_bool(value):
-    # Convert value to a boolean.
-    pass
-
+    return bool(value)
 
 def is_integer(value):
-    # Check if value is an integer. bool is not an integer here.
-    pass
-
-
+    if (value == False or value == True): return False
+    try:
+        int(value)
+        return True
+    except ValueError:
+        return False
+    
 def is_float(value):
-    # Check if value is a float.
-    pass
-
+    float(value)
 
 def true_division_type(a, b):
-    # Return the type name of a / b. True division always returns a float.
-    pass
-
+    return "float"
 
 def floor_division_type(a, b):
-    # Return the type name of a // b. The result type depends on the operands.
-    pass
-
+    return get_type_name(a / b)    
 
 def truncate(value):
-    # Return value as an integer truncated toward zero (not rounded).
-    pass
-
+    return int(value)
 
 def sum_of_tenths():
-    # Return the sum of 0.1 and 0.2.
-    pass
-
+    return 0.1 + 0.2
 
 def repeat(text, times):
-    # Return text repeated times times (text * times).
-    pass
-
+    original_text = text
+    for i in range(0, times - 1):
+        text += original_text
+    return text
 
 def to_bytes(text):
-    # Return text encoded to bytes (utf-8).
-    pass
-
+    return text.encode("UTF-8")
 
 def is_none(value):
-    # Check if value is None. Only None - not 0, "", [] or False.
-    pass
-
+    return value == None
 
 def add_one(value):
-    # Return value + 1. Must stay exact even for very large integers.
-    pass
-
+    return value + 1
 
 def append_item(items, item):
-    # Append item to the list in place and return None.
-    pass
-
+    items.append(item)
+    return None
 
 def try_assign_string_index(text):
-    # Try to assign "J" to text[0]. Strings are immutable, so this raises TypeError.
-    pass
-
+    text[0] = "J"
 
 def try_assign_tuple_index(items):
-    # Try to assign 0 to items[0]. Tuples are immutable, so this raises TypeError.
-    pass
-
+    items[0] = 0
 
 def to_char(code):
-    # Return the one-character string for this Unicode code point.
-    pass
-
+    return chr(code)
 
 def to_code(char):
-    # Return the Unicode code point of this one-character string.
-    pass
-
+    return ord(char)
 
 def to_list(text):
-    # Return the string as a list of single characters.
-    pass
-
+    return list(text)
 
 def join_chars(chars):
-    # Join the list of characters into one string (no separator).
-    pass
-
+    return str(chars)
 
 def round_value(value):
-    # Return value rounded to the nearest integer using round().
-    pass
-
+    return round(value)
 
 def mixed_sum_type(a, b):
-    # Return the type name of a + b.
-    pass
-
+    return get_type_name(a + b)
 
 def is_nan(value):
-    # Check if value is NaN. NaN is the only value not equal to itself.
-    pass
-
+    return value == float("nan")
 
 def concat_str_int(text, number):
-    # Return text + number. Python does not convert implicitly, so this raises TypeError.
-    pass
-
+    return text + number
 
 def from_bytes(data):
-    # Decode bytes to a string (utf-8).
-    pass
-
+    return data.decode("UTF-8")
 
 def aliased_lists():
-    # Start with [1], bind a second name to the same list, append 2 via the second name.
-    # Return the list seen through the first name - both names refer to one object.
-    pass
-
+    list = [1]
+    list = [2]
+    return list
 
 def to_int_with_base(text, base):
-    # Convert text to an integer written in the given base (2, 8, 16...).
-    # With base 0 the prefix decides: "0b" binary, "0o" octal, "0x" hexadecimal.
-    pass
-
-
+    return int(text, base)
+    
 def int_representations(value):
-    # Return the tuple (binary, octal, hexadecimal) strings of value, e.g. "0b1010", "0o12", "0xa".
-    pass
-
+    tuple = ("0b" + bin(value), "0o" + oct(value) + "0x" + hex(value))
+    return tuple 
 
 def complex_parts(value):
-    # Return the tuple (real part, imaginary part, conjugate, absolute value) of a complex number.
-    pass
-
+    tuple = (value.real, value.imag, value.conjugate, abs(value))
+    return tuple
 
 def make_range(start, stop, step):
-    # Return range(start, stop, step). stop is excluded and the range is immutable.
-    pass
-
+    return range(start, stop, step)
 
 def make_single_tuple(value):
-    # Return a one-element tuple. (value) is just value in parentheses - the comma makes a tuple.
-    pass
-
+    return (value, )
 
 def to_bytearray(text):
-    # Return text encoded (utf-8) as a bytearray - the mutable version of bytes.
-    pass
-
+    return bytearray(text)
 
 def is_hashable(value):
-    # Check if value can be hashed (used as a dict key or set element).
-    # Mutable containers (list, dict, set) are not hashable - hash() raises TypeError.
-    pass
-
+    try:
+        hash(value)
+        return True
+    except TypeError:
+        return False
 
 def try_add_to_frozenset(items, item):
-    # Try to add item to a frozenset. frozenset is immutable and has no add(), so this raises AttributeError.
-    pass
-
+    items.add(item)
+    return items
 
 def is_close(a, b):
-    # Check if two floats are equal within a small tolerance (math.isclose), instead of using ==.
-    pass
-
+    return math.isclose(a, b)
 
 def append_inside_tuple(items, value):
-    # items is a tuple whose first element is a list. Append value to that list and return items.
-    # A tuple is immutable, but the objects inside it can still be mutable.
-    pass
-
+    items[0].append(value)
+    return items
 
 def copied_lists():
     # Start with [1], make a copy, append 2 to the copy.
     # Return the original list - a copy is a separate object, unlike an alias.
-    pass
-
+    list1 = [1]
+    list2 = list1.copy().append(2)
+    return list1
 
 def dynamic_types():
     # Assign 5 to a variable, then "five", then None.
     # Return the tuple of type names it had after each assignment - one name can hold different types.
-    pass
-
+    tuple = (1, 2, 3)
+    var = 5
+    tuple[0] = get_type_name(var)
+    var = "five"
+    tuple[1] = get_type_name(var)
+    var = None
+    tuple[2] = get_type_name(var)
+    return tuple
 
 def to_set(values):
     # Return set(values). A set keeps only unique, hashable elements and has no order.
