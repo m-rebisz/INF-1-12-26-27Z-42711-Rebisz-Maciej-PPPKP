@@ -153,8 +153,7 @@ def dynamic_types():
     return tuple
 
 def to_set(values):
-    # Return set(values). A set keeps only unique, hashable elements and has no order.
-    pass
+    return set(values)
 
 
 def to_dict(pairs):
