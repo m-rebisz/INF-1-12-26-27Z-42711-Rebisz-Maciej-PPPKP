@@ -1,69 +1,83 @@
-from collections import deque
+from collections import deque, defaultdict
 
 
 def slices(values):
     # Return the tuple (values[1:3], values[-2:], values[::2], values[::-1]).
     # A slice is [start:stop:step]; stop is excluded, negative indexes count from the end, and the original is not changed.
-    pass
-
+    return [values[1:3], values[-2:], values[::2], values[::-1]]
 
 def edit_list(values):
     # Change values in place: append 4, insert 0 at the front, remove the first 2, extend with [5, 6].
     # Then pop the last element and return it. remove() raises ValueError if 2 is missing.
-    pass
-
+    values.append(4)
+    values.insert(0)
+    values.remove(2)
 
 def run_stack(operations):
     # A stack is last in, first out (LIFO). Use a list: append() to push, pop() to pop.
     # operations is a list of ("push", value) or ("pop",). Return the popped values in order.
     # Popping an empty stack raises IndexError.
-    pass
-
+    stack = []
+    operation = operations[0]
+    if (operation == "push"): stack.append(operations[1])
+    elif (operation == "pop"): 
+        if len(stack) > 1:
+            stack.pop()
+        else: raise IndexError
+    return stack
 
 def run_queue(operations):
     # A queue is first in, first out (FIFO). Use collections.deque: append() to enqueue, popleft() to dequeue.
     # operations is a list of ("push", value) or ("pop",). Return the dequeued values in order.
     # Popping an empty queue raises IndexError.
-    pass
-
+    queue = deque([])
+    operation = operations[0]
+    if (operation == "push"): queue.append(operations[1])
+    elif (operation == "pop"): queue.popleft()
+    return queue
 
 def pop_key(mapping, key):
     # Remove key from mapping and return its value (mapping.pop(key)). A missing key raises KeyError.
-    pass
-
+    return mapping.pop(key)
 
 def dict_views(mapping):
     # Return the tuple (list of keys, list of values, list of (key, value) pairs), in insertion order.
-    pass
-
+    tuple = {mapping.keys(), mapping.values(), mapping.items()}
+    return tuple
 
 def edit_set(items):
     # Change the set in place: add 4, discard 99 (no error if missing), then remove 1 (KeyError if missing).
     # Return nothing.
+    items.add(4)
+    items.discard(99)
+    items.remove(1)
     pass
 
 
 def head_and_tail(values):
     # Return (first, rest) using star unpacking: first, *rest = values. rest is always a list.
     # An empty sequence raises ValueError (nothing to unpack into first).
-    pass
-
+    first, *rest = values
+    return (first, *rest)
 
 def frequencies(values):
     # Return a dict mapping each value to how many times it appears, in order of first appearance.
-    pass
-
+    dict = {}
+    for el in values:
+        dict[el] = dict.get(el, 0) + 1
+    return dict
 
 def group_by_length(words):
     # Return a dict of lists: word length -> words of that length, in their original order (a nested structure).
-    pass
-
+    result = defaultdict(list)
+    for word in words:
+        result[len(word)].append(word)
+    return dict
 
 def names_sorted_by_age(people):
     # people is a list of dicts like {"name": "Ada", "age": 36}. Return the names from youngest to oldest.
     # People of the same age keep their original order (sorted() is stable). Do not change people.
     pass
-
 
 def sort_and_reverse(values):
     # Call values.sort(), then values.reverse(), and return the tuple of what the two calls returned.
