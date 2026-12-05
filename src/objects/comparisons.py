@@ -1,28 +1,30 @@
 class Comparator:
     def is_equal(self, a, b):
-        # Check if a is equal to b.
-        pass
+        return a == b
 
     def is_greater(self, a, b):
-        # Check if a is greater than b.
-        pass
+        return a > b
 
     def is_less(self, a, b):
-        # Check if a is less than b.
-        pass
+        return a < b
 
     def is_between(self, value, lower, upper):
-        # Check if value is between lower and upper, including both ends.
-        pass
+        return (value >= lower and value <= upper)
 
     def compare(self, a, b):
-        # Return whether a is less than, equal to, or greater than b.
-        pass
+        if a < b: return "less"
+        if a > b: return "greater"
+        if a == b: return "equal"
 
     def are_all_equal(self, values):
-        # Check if all values are the same.
-        pass
+        if (len(values) < 1): return True
+        first = values[0]
+        for num in values[1:]:
+            if num != first: return False
+        return True 
 
     def max_of_three(self, a, b, c):
-        # Return the largest of the three values.
-        pass
+        max = a
+        if b > max: max = b
+        if c > max: max = c
+        return max
